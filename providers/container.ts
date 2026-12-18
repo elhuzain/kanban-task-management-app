@@ -1,6 +1,7 @@
 'use client';
 import { createContext, createElement, useContext, useEffect, useState, type ReactNode } from "react";
 import { getBoards, getSelectedBoardId, saveBoards, saveSelectedBoardId } from "@/lib/storage";
+import { initialBoards } from "@/lib/initialBoards";
 
 type ContainerContextValue = {
     boards: Board[];
@@ -31,53 +32,6 @@ const generateId = () => crypto.randomUUID();
 
 /** Column ids double as task statuses, e.g. "In Progress" -> "in-progress". */
 const toColumnId = (name: string) => name.trim().toLowerCase().replace(/\s+/g, "-");
-
-const initialBoards: Board[] = [
-    {
-        id: "1",
-        name: "Platform Launch",
-        columns: [
-            {
-                id: "todo",
-                name: "Todo",
-                tasks: [
-                    {
-                        id: "1",
-                        title: "Task 1",
-                        description: "Description for Task 1",
-                        status: "todo",
-                        subtasks: [
-                            { id: "1", title: "Subtask 1.1", isCompleted: false },
-                            { id: "2", title: "Subtask 1.2", isCompleted: true },
-                        ],
-                    },
-                ],
-            },
-            {
-                id: "in-progress",
-                name: "In Progress",
-                tasks: [
-                    {
-                        id: "2",
-                        title: "Task 2",
-                        description: "Description for Task 2",
-                        status: "in-progress",
-                        subtasks: [
-                            { id: "1", title: "Subtask 2.1", isCompleted: false },
-                            { id: "2", title: "Subtask 2.2", isCompleted: false },
-                            { id: "3", title: "Subtask 2.3", isCompleted: true },
-                        ],
-                    },
-                ],
-            },
-            {
-                id: "done",
-                name: "Done",
-                tasks: [],
-            },
-        ],
-    },
-];
 
 /** Applies `update` to the task with `taskId`, wherever it lives. */
 const updateTask = (boards: Board[], taskId: string, update: (task: Task) => Task): Board[] =>
